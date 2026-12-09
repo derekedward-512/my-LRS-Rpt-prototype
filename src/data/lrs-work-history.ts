@@ -28,6 +28,8 @@ export interface WorkActivity {
   status: 'Open' | 'Closed';
   activity: string;
   description: string;
+  submitToName: string;
+  submitToCrew: string;
   actualStart: string;
   actualFinish: string;
   equipment: number;
@@ -226,6 +228,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Crack seal',
     description: 'Crack seal eastbound lane',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2024-05-28',
     actualFinish: '2024-06-12',
     equipment: 4200,
@@ -242,6 +246,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Overlay',
     description: 'Mill and overlay',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2025-03-11',
     actualFinish: '2025-04-03',
     equipment: 18000,
@@ -258,6 +264,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Patching',
     description: 'Partial-depth patching',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2025-08-04',
     actualFinish: '2025-08-19',
     equipment: 6400,
@@ -274,6 +282,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Open',
     activity: 'Shoulder repair',
     description: 'Shoulder drop-off repair',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Shoulder Crew',
     actualStart: '2026-03-02',
     actualFinish: '',
     equipment: 2100,
@@ -290,6 +300,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Striping',
     description: 'Centerline restriping',
+    submitToName: 'Priya Raman',
+    submitToCrew: 'Traffic Crew 1',
     actualStart: '2024-11-06',
     actualFinish: '2024-11-20',
     equipment: 800,
@@ -306,6 +318,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Guardrail',
     description: 'Guardrail replacement',
+    submitToName: 'Evan Stroud',
+    submitToCrew: 'Safety Crew',
     actualStart: '2025-09-02',
     actualFinish: '2025-09-14',
     equipment: 3600,
@@ -322,6 +336,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Drainage',
     description: 'Culvert cleanout',
+    submitToName: 'Luis Ortega',
+    submitToCrew: 'Drainage Crew',
     actualStart: '2025-01-27',
     actualFinish: '2025-02-11',
     equipment: 5100,
@@ -338,6 +354,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Pothole',
     description: 'Pothole patching',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2024-08-18',
     actualFinish: '2024-08-30',
     equipment: 1500,
@@ -354,6 +372,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Signing',
     description: 'Replace curve warning signs',
+    submitToName: 'Priya Raman',
+    submitToCrew: 'Traffic Crew 2',
     actualStart: '2026-01-08',
     actualFinish: '2026-01-22',
     equipment: 400,
@@ -370,6 +390,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Mowing',
     description: 'Roadside mowing',
+    submitToName: 'Tanya Brooks',
+    submitToCrew: 'Roadside Crew',
     actualStart: '2025-05-12',
     actualFinish: '2025-05-28',
     equipment: 900,
@@ -386,6 +408,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Open',
     activity: 'Resurfacing',
     description: 'Resurfacing, costs posted to date',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2026-07-15',
     actualFinish: '',
     equipment: 0,
@@ -402,6 +426,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Potholing',
     description: 'Potholing, Danforth Rd 140.00–146.50',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2024-02-05',
     actualFinish: '2024-02-16',
     equipment: 5400,
@@ -418,6 +444,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Crack seal',
     description: 'Crack seal, Broadway 17.40–21.20',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2025-06-09',
     actualFinish: '2025-06-20',
     equipment: 3100,
@@ -434,6 +462,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Overlay',
     description: 'Mill and overlay, I-35 7.60–11.20',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2024-09-23',
     actualFinish: '2024-10-09',
     equipment: 22000,
@@ -450,6 +480,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Joint repair',
     description: 'Joint repair across the 143.40 measure',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2025-11-03',
     actualFinish: '2025-11-18',
     equipment: 2800,
@@ -466,6 +498,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Signing',
     description: 'Replace signs across the 19.00 measure',
+    submitToName: 'Priya Raman',
+    submitToCrew: 'Traffic Crew 2',
     actualStart: '2024-07-15',
     actualFinish: '2024-07-25',
     equipment: 500,
@@ -482,6 +516,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Mowing',
     description: 'Roadside mowing',
+    submitToName: 'Tanya Brooks',
+    submitToCrew: 'Roadside Crew',
     actualStart: '2025-06-02',
     actualFinish: '2025-06-06',
     equipment: 700,
@@ -498,6 +534,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Patching',
     description: 'Partial-depth patching',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2024-09-04',
     actualFinish: '2024-09-12',
     equipment: 3900,
@@ -514,6 +552,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Crack seal',
     description: 'Crack seal eastbound lane',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 1',
     actualStart: '2025-10-14',
     actualFinish: '2025-10-30',
     equipment: 2600,
@@ -530,6 +570,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Open',
     activity: 'Shoulder repair',
     description: 'Shoulder drop-off repair',
+    submitToName: 'Dana Whitfield',
+    submitToCrew: 'Shoulder Crew',
     actualStart: '2026-05-04',
     actualFinish: '',
     equipment: 1500,
@@ -546,6 +588,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Pothole',
     description: 'Pothole patching',
+    submitToName: 'Marcus Hale',
+    submitToCrew: 'Pavement Crew 2',
     actualStart: '2024-04-08',
     actualFinish: '2024-04-19',
     equipment: 1200,
@@ -562,6 +606,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Striping',
     description: 'Centerline restriping',
+    submitToName: 'Priya Raman',
+    submitToCrew: 'Traffic Crew 1',
     actualStart: '2026-02-02',
     actualFinish: '2026-02-11',
     equipment: 900,
@@ -578,6 +624,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Drainage',
     description: 'Culvert cleanout',
+    submitToName: 'Luis Ortega',
+    submitToCrew: 'Drainage Crew',
     actualStart: '2025-03-10',
     actualFinish: '2025-03-21',
     equipment: 4300,
@@ -594,6 +642,8 @@ export const ACTIVITIES: WorkActivity[] = [
     status: 'Closed',
     activity: 'Signing',
     description: 'Replace speed limit signs',
+    submitToName: 'Evan Stroud',
+    submitToCrew: 'Traffic Crew 2',
     actualStart: '2024-12-02',
     actualFinish: '2024-12-05',
     equipment: 300,
@@ -613,7 +663,9 @@ export interface ActivityColumn {
 export const ACTIVITY_COLUMNS: ActivityColumn[] = [
   { id: 'workOrderId', header: 'Work Order Id', defaultOn: true },
   { id: 'status', header: 'Status', defaultOn: true },
-  { id: 'activity', header: 'Activity', defaultOn: true },
+  { id: 'activity', header: 'Work Activity', defaultOn: true },
+  { id: 'submitToName', header: 'Submit To Name', defaultOn: true },
+  { id: 'submitToCrew', header: 'Submit To Crew', defaultOn: true },
   { id: 'routeName', header: 'Route Name', defaultOn: true },
   { id: 'fromMeasure', header: 'From Measure', defaultOn: true },
   { id: 'toMeasure', header: 'To Measure', defaultOn: true },
@@ -630,6 +682,35 @@ export const ACTIVITY_COLUMNS: ActivityColumn[] = [
   { id: 'district', header: 'District', defaultOn: true },
   { id: 'description', header: 'Description', defaultOn: true },
 ];
+
+/** Every filter dropdown carries this as its first option. */
+export const ANY = 'all';
+
+export interface ActivityFilter {
+  scope: string;
+  from: string;
+  to: string;
+  workActivity: string;
+  submitToName: string;
+  submitToCrew: string;
+}
+
+export const DEFAULT_ACTIVITY_FILTER: ActivityFilter = {
+  scope: ANY,
+  from: '2024-01-01',
+  to: '2026-12-31',
+  workActivity: ANY,
+  submitToName: ANY,
+  submitToCrew: ANY,
+};
+
+function distinct(values: string[]): string[] {
+  return [...new Set(values)].sort((left, right) => left.localeCompare(right));
+}
+
+export const WORK_ACTIVITIES = distinct(ACTIVITIES.map((activity) => activity.activity));
+export const SUBMIT_TO_NAMES = distinct(ACTIVITIES.map((activity) => activity.submitToName));
+export const SUBMIT_TO_CREWS = distinct(ACTIVITIES.map((activity) => activity.submitToCrew));
 
 export function elmCost(activity: WorkActivity): number {
   return activity.equipment + activity.labor + activity.material;
@@ -661,16 +742,16 @@ export function activityOnDate(activity: WorkActivity): string {
   return activity.status === 'Open' ? activity.actualStart : activity.actualFinish;
 }
 
-export function activitiesFor(
-  locationIds: string[],
-  from: string,
-  to: string,
-): WorkActivity[] {
+export function activitiesFor(locationIds: string[], filter: ActivityFilter): WorkActivity[] {
   const selected = new Set(locationIds);
   return ACTIVITIES.filter((activity) => {
     if (!selected.has(activity.locationId)) return false;
     const on = activityOnDate(activity);
-    return on >= from && on <= to;
+    if (on < filter.from || on > filter.to) return false;
+    if (filter.workActivity !== ANY && activity.activity !== filter.workActivity) return false;
+    if (filter.submitToName !== ANY && activity.submitToName !== filter.submitToName) return false;
+    if (filter.submitToCrew !== ANY && activity.submitToCrew !== filter.submitToCrew) return false;
+    return true;
   });
 }
 

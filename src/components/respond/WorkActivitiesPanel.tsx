@@ -8,13 +8,15 @@ import {
   ModusWcPagination,
   ModusWcSelect,
   ModusWcTable,
-  ModusWcTextInput,
   ModusWcTypography,
 } from '@trimble-oss/moduswebcomponents-react';
 import type { ITableColumn } from '@trimble-oss/moduswebcomponents';
 import { valueFrom } from '@/lib/modus-events';
+import ActivityFilters from '@/components/respond/ActivityFilters';
 import {
   ACTIVITY_COLUMNS,
+  ANY,
+  DEFAULT_ACTIVITY_FILTER,
   activitiesFor,
   elmCost,
   locationById,
@@ -22,6 +24,7 @@ import {
   measureLabel,
   money,
   totalCost,
+  type ActivityFilter,
   type LrsWorkLocation,
 } from '@/data/lrs-work-history';
 
@@ -60,9 +63,7 @@ function csvCell(value: string): string {
 }
 
 export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelProps) {
-  const [scope, setScope] = useState('all');
-  const [from, setFrom] = useState('2024-01-01');
-  const [to, setTo] = useState('2026-12-31');
+  const [filter, setFilter] = useState<ActivityFilter>(DEFAULT_ACTIVITY_FILTER);
   const [columnsOpen, setColumnsOpen] = useState(false);
   const [visible, setVisible] = useState<string[]>(
     ACTIVITY_COLUMNS.filter((column) => column.defaultOn).map((column) => column.id),
@@ -70,8 +71,8 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
   const [page, setPage] = useState(1);
   const [pageSizeChoice, setPageSizeChoice] = useState<PageSizeChoice>('10');
   const [sort, setSort] = useState<{ id: string; desc: boolean } | null>(null);
-  const scopeId = selected.some((location) => location.id === scope) ? scope : 'all';
-  const resultKey = `${scopeId}|${from}|${to}|${selected.map((location) => location.id).join(',')}`;
+  const scopeId = selected.some((location) => location.id === filter.scope) ? filter.scope : ANY;
+  const resultKey = `${scopeId}|${filter.from}|${filter.to}|${filter.workActivity}|${filter.submitToName}|${filter.submitToCrew}|${selected.map((location) => location.id).join(',')}`;
   const [resultKeySeen, setResultKeySeen] = useState(resultKey);
   if (resultKeySeen !== resultKey) {
     setResultKeySeen(resultKey);
@@ -79,11 +80,10 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
   }
 
   const inScope =
-    scopeId === 'all' ? selected : selected.filter((location) => location.id === scopeId);
+    scopeId === ANY ? selected : selected.filter((location) => location.id === scopeId);
   const activities = activitiesFor(
     inScope.map((location) => location.id),
-    from,
-    to,
+    filter,
   );
 
   const rows = useMemo(() => {
@@ -94,6 +94,8 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
         workOrderId: activity.workOrderId,
         status: activity.status,
         activity: activity.activity,
+        submitToName: activity.submitToName,
+        submitToCrew: activity.submitToCrew,
         routeName: location?.routeName ?? '',
         fromMeasure: location ? measureLabel(location.fromMeasure) : '',
         toMeasure: location ? measureLabel(location.toMeasure) : '',
@@ -151,7 +153,7 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
   const perMile = miles > 0 ? total / miles : 0;
 
   const scopeOptions = [
-    { value: 'all', label: 'All selected locations' },
+    { value: ANY, label: 'All selected locations' },
     ...selected.map((location) => ({
       value: location.id,
       label: `${location.routeName} ${measureLabel(location.fromMeasure)}–${measureLabel(location.toMeasure)}`,
@@ -206,40 +208,13 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
   return (
     <div className="flex flex-col gap-3">
       <ModusWcTypography hierarchy="h2">Work Activities</ModusWcTypography>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="w-40">
-          <ModusWcSelect
-            label="Activity type"
-            value="wo"
-            options={[
-              { value: 'wo', label: 'Work Order' },
-              { value: 'sr', label: 'Service Request', disabled: true },
-              { value: 'insp', label: 'Inspection', disabled: true },
-            ]}
-          />
-        </div>
-        <div className="min-w-56 flex-1">
-          <ModusWcSelect
-            label="Locations"
-            value={scopeId}
-            disabled={selected.length === 0}
-            options={scopeOptions}
-            onInputChange={(event) => setScope(valueFrom(event))}
-          />
-        </div>
-        <ModusWcTextInput
-          label="From"
-          type="date"
-          value={from}
-          onInputChange={(event) => setFrom(valueFrom(event))}
-        />
-        <ModusWcTextInput
-          label="To"
-          type="date"
-          value={to}
-          onInputChange={(event) => setTo(valueFrom(event))}
-        />
-      </div>
+      <ActivityFilters
+        filter={filter}
+        scopeId={scopeId}
+        scopeOptions={scopeOptions}
+        scopeDisabled={selected.length === 0}
+        onChange={(patch) => setFilter((current) => ({ ...current, ...patch }))}
+      />
       <div className="no-print flex flex-wrap items-center gap-2">
         <ModusWcButton
           color="tertiary"
@@ -319,8 +294,9 @@ export default function WorkActivitiesPanel({ selected }: WorkActivitiesPanelPro
         </ModusWcTypography>
       ) : rows.length === 0 ? (
         <ModusWcTypography hierarchy="p" size="md">
-          No work orders in this date range. Open work is matched on its start date. Closed work
-          is matched on its finish date.
+          No work orders match these filters. Open work is matched on its start date. Closed work
+          is matched on its finish date. Widen the dates, or clear the Work Activity and Submit To
+          filters.
         </ModusWcTypography>
       ) : (
         <div className="flex flex-col gap-3">
